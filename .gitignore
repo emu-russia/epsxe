@@ -11,3 +11,5 @@ Release
 *.nam
 *.til
 *.log
+__pycache__/
+*.pyc
