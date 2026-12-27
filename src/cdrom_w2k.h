@@ -48,7 +48,7 @@ extern unsigned int sub_q_asec_aframe;
 extern unsigned int sub_q_rest[0x10d1];
 
 /** \brief Q-subchannel block cache holding 8 sectors x 16 bytes of Q data. */
-extern unsigned int sub_q_block_cache[1];
+extern unsigned int sub_q_block_cache[0x20];
 
 /** \brief Second 32-bit word of the current Q-subchannel block entry (alias of sub_q_block_cache[1]). */
 extern unsigned int sub_q_block_cache1;

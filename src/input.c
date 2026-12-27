@@ -84,7 +84,7 @@ static unsigned char g_JoystickDataFormat = 0x18;
 static unsigned char g_JoystickStateBuffer[1];
 static unsigned int g_JoystickStateFlags[0x10];
 static unsigned char g_KeyboardDataFormat = 0x18;
-unsigned short g_KeyboardState[1];
+unsigned short g_KeyboardState[0x100];
 static unsigned char g_MouseDataFormat = 0x18;
 static unsigned int g_MouseMaxX = 0x7f;
 static unsigned int g_MouseMaxY = 0x7f;

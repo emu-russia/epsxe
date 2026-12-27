@@ -1,8 +1,8 @@
 #include "pch.h"
 
 /* Decompiled globals (previously generated in src/_gen) */
-unsigned int sio_irq_timeout;
-unsigned int sio_irq_delay_time;
+unsigned int sio_irq_timeout[1];
+unsigned int sio_irq_delay_time[1];
 unsigned int rcnt_target[1];
 unsigned int rcnt_compare[1];
 static unsigned int irq_hw_regs_a[1];

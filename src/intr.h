@@ -12,10 +12,10 @@
 /* Decompiled globals (previously generated in src/_gen) */
 
 /** \brief Cycle count at which a pending SIO interrupt fires. */
-extern unsigned int sio_irq_timeout;
+extern unsigned int sio_irq_timeout[1];
 
 /** \brief Delay in cycles before the SIO interrupt becomes pending. */
-extern unsigned int sio_irq_delay_time;
+extern unsigned int sio_irq_delay_time[1];
 
 /** \brief Target register values of the root counters (PSX timers). */
 extern unsigned int rcnt_target[1];

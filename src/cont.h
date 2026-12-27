@@ -13,11 +13,11 @@
 /** \brief Flag requesting that the dynamic recompiler cache be cleared; set by input/state handling and consumed by dynarec.c. */
 extern unsigned char dynarec_clear_needed;
 /** \brief Snapshot of the previous keyboard state used to detect key presses for pad button mapping. */
-extern unsigned char g_KeyboardStatePrev[1];
+extern unsigned char g_KeyboardStatePrev[0x100];
 /** \brief Current DirectInput mouse button state, copied into mouse_buttons_state each frame. */
 extern unsigned int g_MouseButtons;
 /** \brief Keyboard state shared with the GPU plugin (set/cleared on key messages in gpu_plugin.c). */
-extern unsigned char gpu_keyboard_state[0x1b];
+extern unsigned char gpu_keyboard_state[0x100];
 /** \brief Per-port joystick button state 1, filled from DirectInput by diGetJoystickButtonState1. */
 extern unsigned char joystick_button_state1[4];
 /** \brief Per-port joystick button state 2, filled from DirectInput by diGetJoystickButtonState2. */

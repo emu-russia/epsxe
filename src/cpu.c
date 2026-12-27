@@ -17,7 +17,11 @@ uint32_t cpu_opcode;
 uint32_t cpu_gpr[32];
 uint32_t cpu_HI;
 uint32_t cpu_LO;
-unsigned char *reg_pc;
+/* In the original .data reg_pc is the PC word itself at 0x50C260 (typed
+ * "char reg_pc[]" by IDA), not a pointer.  The decompiled code dereferences
+ * it, so point the pointer at real storage (PSX_CPU_STATE.reg_pc). */
+uint32_t reg_pc_storage;
+unsigned char *reg_pc = (unsigned char *)&reg_pc_storage;
 
 int cpu_clear_regs()
 {

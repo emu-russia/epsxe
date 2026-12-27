@@ -2,7 +2,7 @@
 
 /* Decompiled globals (previously generated in src/_gen) */
 unsigned char hw_regs[0x10000];
-unsigned int sio_irq_pending;
+unsigned int sio_irq_pending[1];
 unsigned int dma_int_ctrl;
 unsigned int rcnt_counter[1];
 unsigned int rcnt_mode[1];
@@ -12,8 +12,8 @@ unsigned int g_cdr_dma_channel_control;
 static unsigned int pio_dma_chcr;
 static unsigned int dma6_madr;
 static unsigned int dma6_bcr;
-unsigned int hw_saved_state;
-unsigned int gpu_dma6_status;
+unsigned int hw_saved_state[1];
+unsigned int gpu_dma6_status[1];
 unsigned int hw_update_counter;
 unsigned int mdec_dma_control[1];
 unsigned int mdec_dma_src[1];

@@ -13,7 +13,7 @@ static unsigned int mdec_color_table_4[0x80];
 static unsigned int mdec_color_table_5[0x80];
 static unsigned int mdec_color_table_6[0x80];
 static unsigned int mdec_color_table_7[0x80];
-static unsigned int mdec_command;
+static unsigned int mdec_command[0x18];
 static unsigned int mdec_dma_dest;
 static unsigned int mdec_idct_buffer[0xb40];
 static unsigned char mdec_idct_buffer_end[0x1680];

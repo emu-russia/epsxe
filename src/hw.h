@@ -15,7 +15,7 @@
 extern unsigned char hw_regs[0x10000];
 
 /** \brief Flag indicating a pending SIO interrupt. */
-extern unsigned int sio_irq_pending;
+extern unsigned int sio_irq_pending[1];
 
 /** \brief DMA interrupt control register (DICR). */
 extern unsigned int dma_int_ctrl;
@@ -32,11 +32,11 @@ extern unsigned int dma_channel_status[1];
 /** \brief Control register of the CD-ROM DMA channel (CD CHCR). */
 extern unsigned int g_cdr_dma_channel_control;
 
-/** \brief Pointer (stored as an unsigned int) to the saved-state buffer for the hardware registers. */
-extern unsigned int hw_saved_state;
+/** \brief Saved-state value of the hardware register block (4 bytes); code takes its address. */
+extern unsigned int hw_saved_state[1];
 
 /** \brief Status value of DMA channel 6 (GPU DMA). */
-extern unsigned int gpu_dma6_status;
+extern unsigned int gpu_dma6_status[1];
 
 /** \brief Counter of emulated timing ticks since the last frame; used for timer and IRQ timing. */
 extern unsigned int hw_update_counter;

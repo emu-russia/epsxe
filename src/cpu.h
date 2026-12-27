@@ -22,8 +22,18 @@ extern uint32_t cpu_HI;
 /** \brief LO register: low word of multiply/divide results. */
 extern uint32_t cpu_LO;
 
-/** \brief Pointer to the current program counter (PC); the 32-bit value it points to is the PC, with the low/high 16-bit halves indexing the memory hook tables. */
+/**
+ * \brief Pointer to the PC word; the 32-bit value it points to is the PC, with
+ * the low/high 16-bit halves indexing the memory hook tables.
+ *
+ * In the original .data the PC word sits at 0x50C260 and IDA types it as
+ * "char reg_pc[]"; the decompiled code dereferences it like a pointer.  Here
+ * it points to reg_pc_storage (see cpu.c), which is the first field of
+ * PSX_CPU_STATE in epsxe_structs.h.
+ */
 extern unsigned char *reg_pc;
+/** \brief Backing storage of the PC word (PSX_CPU_STATE.reg_pc). */
+extern uint32_t reg_pc_storage;
 /* Decompiled globals (previously generated in src/_gen) */
 
 /** \brief Counts scanline updates to pace the SPU async update callback (fired every 32 updates). */

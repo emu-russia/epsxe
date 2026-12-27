@@ -21,7 +21,7 @@ typedef struct _JOY_NAME {
 } JOY_NAME;
 /* Decompiled globals (previously generated in src/_gen) */
 /** \brief Keyboard state buffer used for pad button mapping; written by diUpdateDeviceStates(). */
-extern unsigned short g_KeyboardState[1];
+extern unsigned short g_KeyboardState[0x100];
 /** \brief Joystick device number assigned to pad 1 (player 1's device map). */
 extern unsigned int g_PlayerDeviceMap1[1];
 /** \brief Window handle used as the DirectInput cooperative-level window (input dialog or main output window). */

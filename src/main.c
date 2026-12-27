@@ -501,7 +501,9 @@ static int parse_command_line_options(int argc, int argv)
                   arg_index++; continue;
                 }
                 if ( !strcmp(*(const char **)(argv + 4 * (uint16_t)arg_index), "-nolog") )
+                {
                   arg_index++; continue;
+                }
                 if ( !strcmp(*(const char **)(argv + 4 * (uint16_t)arg_index), "-gtrace") )
                 {
                   gtrace = 1;
