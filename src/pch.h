@@ -261,3 +261,6 @@ typedef BOOLEAN bool;
 #include "spu_plugin.h"
 #include "sstates.h"
 #include "xa.h"
+
+/* Reconstructed layouts of the global data blocks (addresses, offsets, sizes) */
+#include "epsxe_structs.h"

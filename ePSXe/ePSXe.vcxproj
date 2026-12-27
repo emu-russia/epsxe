@@ -37,6 +37,7 @@
     <ClInclude Include="..\src\dinput_shim.h" />
     <ClInclude Include="..\src\dlg_callbacks.h" />
     <ClInclude Include="..\src\dynarec.h" />
+    <ClInclude Include="..\src\epsxe_structs.h" />
     <ClInclude Include="..\src\gpu_plugin.h" />
     <ClInclude Include="..\src\gte.h" />
     <ClInclude Include="..\src\hw.h" />
