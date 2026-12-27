@@ -322,10 +322,10 @@ LABEL_34:
           LOWORD(value) = *(uint16_t *)&hw_regs[(uint16_t)addr];
           break;
         case PSX_REG_JOY_DATA:
-          sio_read_data_byte();
+          sio_byte = sio_read_data_byte();
           HIBYTE(sio_val) = sio_byte;
-          sio_read_data_byte();
-          LOBYTE(sio_val) = value;
+          sio_byte = sio_read_data_byte();
+          LOBYTE(sio_val) = sio_byte;
           LOWORD(value) = sio_val;
           break;
         case PSX_REG_JOY_STATUS:

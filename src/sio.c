@@ -924,15 +924,26 @@ void sio_trigger_rx_ready_irq()
   LOWORD(sio0_mode_reg) = sio0_mode_reg | 0x202;
 }
 
-void sio_read_data_byte()
+/* Returns the next received byte (the decompiler had lost the return value).
+ * Original: 00421FE0 - reads sio_tx_fifo[3 + read_index], advances the index,
+ * and clears RX-ready (bit 1 of sio0_mode_reg) once the FIFO is drained. */
+unsigned char sio_read_data_byte()
 {
+  unsigned char value;
+
+  value = 0;
   if ( sio_transfer_pending && hw_update_counter < (unsigned int)sio_transfer_timeout )
   {
     sio_transfer_pending = 0;
     sio_trigger_rx_ready_irq();
   }
-  if ( sio_tx_fifo[259] != (uint8_t)sio_rx_fifo_count && ++sio_tx_fifo[259] == (uint8_t)sio_rx_fifo_count )
-    LOBYTE(sio0_mode_reg) = sio0_mode_reg & 0xFD;
+  if ( sio_tx_fifo[259] != (uint8_t)sio_rx_fifo_count )
+  {
+    value = sio_tx_fifo[(uint8_t)sio_tx_fifo[259] + 3];
+    if ( ++sio_tx_fifo[259] == (uint8_t)sio_rx_fifo_count )
+      LOBYTE(sio0_mode_reg) = sio0_mode_reg & 0xFD;
+  }
+  return value;
 }
 
 static int16_t sio_read_halfword(int address)
@@ -945,9 +956,9 @@ static int16_t sio_read_halfword(int address)
   switch ( address )
   {
     case PSX_REG_JOY_DATA:
-      sio_read_data_byte();
+      hi_byte = sio_read_data_byte();
       HIBYTE(value) = hi_byte;
-      sio_read_data_byte();
+      lo_byte = sio_read_data_byte();
       LOBYTE(value) = lo_byte;
       reg_value = value;
       break;
@@ -989,13 +1000,13 @@ static int sio_read_word(int address)
 
   if ( address == PSX_REG_JOY_DATA )
   {
-    sio_read_data_byte();
+    byte1 = sio_read_data_byte();
     HIBYTE(word) = byte1;
-    sio_read_data_byte();
+    byte2 = sio_read_data_byte();
     LOBYTE(word) = byte2;
-    sio_read_data_byte();
+    byte3 = sio_read_data_byte();
     value = (byte3 | (word << 8)) << 8;
-    sio_read_data_byte();
+    byte4 = sio_read_data_byte();
     return value | byte4;
   }
   else if ( address == PSX_REG_JOY_STATUS )
@@ -1024,7 +1035,7 @@ int sio_read_register(int address, char size)
   switch ( size )
   {
     case 1:
-      sio_read_data_byte();
+      value = sio_read_data_byte();
       return (uint8_t)value;
     case 2:
       return (uint16_t)sio_read_halfword(address);

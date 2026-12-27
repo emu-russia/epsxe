@@ -204,3 +204,13 @@ int cdr_unfreeze_new(int unused, uint32_t *gz_file);
  * \return 0 when spinup finished, otherwise the remaining spinup count.
  */
 char cdr_update_motor_status();
+
+
+/** \brief Byte read at 0x1F801800 (CD index/status). */
+unsigned char cdr_read_index_status_byte();
+/** \brief Byte read at 0x1F801801 (next response-FIFO byte). */
+unsigned char cdr_read_response_byte();
+/** \brief Byte read at 0x1F801802 (next sector data byte). */
+unsigned char cdr_read_data_byte();
+/** \brief Byte read at 0x1F801803 (CD interrupt byte). */
+unsigned char cdr_read_irq_byte();

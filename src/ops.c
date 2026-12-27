@@ -44,7 +44,7 @@ void op_LB()
     offset = cpu_opcode | 0xFFFF0000;
     op_ofs = offset;
   }
-  mem_hw_reg_read_byte(offset + cpu_gpr[((unsigned int)cpu_opcode >> 21) & 0x1F]);
+  value = (int8_t)mem_hw_reg_read_byte(offset + cpu_gpr[((unsigned int)cpu_opcode >> 21) & 0x1F]);
   rt = (uint8_t)op_rt;
   value = (uint8_t)value;
   cpu_gpr[(uint8_t)op_rt] = (uint8_t)value;
@@ -71,12 +71,12 @@ void op_LBU()
   }
   if ( (cpu_opcode & 0x1F0000) != 0 )
   {
-    mem_hw_reg_read_byte(offset + cpu_gpr[((unsigned int)cpu_opcode >> 21) & 0x1F]);
+    value = mem_hw_reg_read_byte(offset + cpu_gpr[((unsigned int)cpu_opcode >> 21) & 0x1F]);
     cpu_gpr[(uint8_t)op_rt] = value;
   }
   else
   {
-    mem_hw_reg_read_byte(offset + cpu_gpr[((unsigned int)cpu_opcode >> 21) & 0x1F]);
+    value = mem_hw_reg_read_byte(offset + cpu_gpr[((unsigned int)cpu_opcode >> 21) & 0x1F]);
   }
 }
 

@@ -116,7 +116,7 @@ char sio_memcard_load();
  * pending and has not expired, then updates the received-byte counter and
  * clears the RX-full bit when the buffer has been fully read.
  */
-void sio_read_data_byte();
+unsigned char sio_read_data_byte();
 /**
  * \brief Reads an SIO0 (JOY) register.
  *

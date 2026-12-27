@@ -54,48 +54,46 @@ void mem_init_memory_handlers()
   dbg_print_no_flush(" * Memory handlers init. \n");
 }
 
-void mem_hw_reg_read_byte(unsigned int addr)
+static unsigned char mem_hw_reg_read_byte_io(unsigned int addr)
 {
-  hw_update_counter -= 4;
-  if ( (addr & 0x1FC00000) != 0x1F800000 || (uint16_t)addr < 0x1000u )
-    return;
   if ( addr >= 0x1F801C00 && addr <= 0x1F801EEF )
-  {
-    spu_read_register_cb(addr);
-    return;
-  }
+    return (unsigned char)spu_read_register_cb(addr);
   if ( addr > PSX_REG_CD_RESPONSE )
   {
     if ( addr == PSX_REG_CD_DATA )
-    {
-      ++g_cdr_data_bytes_transferred;
-      return;
-    }
+      return cdr_read_data_byte();
     if ( addr == PSX_REG_CD_INT )
-      return;
-LABEL_19:
-    dump_log(console_log_handle, "REG %s [%08x] -> %08x sizeof(%d)\n", "UNK", addr, 0, 1);
-    return;
+      return cdr_read_irq_byte();
   }
-  if ( addr == PSX_REG_CD_RESPONSE )
+  else
   {
-    if ( (uint8_t)g_cdr_response_index < (uint8_t)g_cdr_response_size )
-    {
-      if ( g_cdr_irq_pending )
-      {
-        if ( (uint8_t)++g_cdr_response_index >= (uint8_t)g_cdr_response_size )
-          g_cdr_irq_pending = 0;
-      }
-    }
-    return;
+    if ( addr == PSX_REG_CD_RESPONSE )
+      return cdr_read_response_byte();
+    if ( addr == PSX_REG_JOY_DATA )
+      return sio_read_data_byte();
+    if ( addr == PSX_REG_DMA_ICR + 2 )
+      return (unsigned char)(dma_int_ctrl >> 16);
+    if ( addr == PSX_REG_CD_INDEX_STATUS )
+      return cdr_read_index_status_byte();
   }
-  if ( addr == PSX_REG_JOY_DATA )
-  {
-    sio_read_data_byte();
-    return;
-  }
-  if ( addr != PSX_REG_DMA_ICR + 2 && addr != PSX_REG_CD_INDEX_STATUS )
-    goto LABEL_19;
+  dump_log(console_log_handle, "REG %s [%08x] -> %08x sizeof(%d)\n", "UNK", addr, 0, 1);
+  return 0;
+}
+
+/*
+ * Byte read of the emulated address space.
+ * Reconstructed from the original code at 0x41CD90 (normal memory paths)
+ * and 0x422F00 (I/O register paths): the decompiler had lost the returned
+ * byte and the dcache/mem_read_hooks paths.
+ */
+unsigned char mem_hw_reg_read_byte(unsigned int addr)
+{
+  hw_update_counter -= 4;
+  if ( (addr & 0x1FC00000) != 0x1F800000 )
+    return *(unsigned char *)((uint16_t)addr + mem_read_hooks[addr >> 16]);
+  if ( (uint16_t)addr < 0x1000u )
+    return *(unsigned char *)&dcache[addr & 0xFFF];
+  return mem_hw_reg_read_byte_io(addr);
 }
 
 int16_t mem_read_half(unsigned int addr)

@@ -95,7 +95,7 @@ void mem_gpu_dma_write(unsigned int addr, unsigned int value);
  *
  * \param addr Address of the hardware register.
  */
-void mem_hw_reg_read_byte(unsigned int addr);
+unsigned char mem_hw_reg_read_byte(unsigned int addr);
 
 /**
  * \brief Handles a byte write to a hardware register.

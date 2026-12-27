@@ -9,7 +9,7 @@ static unsigned int g_cdr_dma_address;
 static unsigned int g_cdr_dma_block_control;
 static unsigned int g_cdr_cur_msf_pos;
 static unsigned short g_cdr_cur_track;
-static unsigned char g_cdr_data_buffer[0xc];
+static unsigned char g_cdr_data_buffer[0x1000];
 unsigned int g_cdr_data_bytes_transferred;
 static unsigned short g_cdr_delay_counter;
 static unsigned char g_cdr_dma_active;
@@ -27,7 +27,7 @@ static unsigned short g_cdr_read_ahead_sectors;
 static unsigned char g_cdr_region_code;
 static unsigned int g_cdr_registers;
 static unsigned int g_cdr_response_extra;
-static unsigned int g_cdr_response_fifo[1];
+static unsigned int g_cdr_response_fifo[4];
 unsigned char g_cdr_response_index;
 unsigned char g_cdr_response_size;
 static unsigned char g_cdr_retry_count;
@@ -1081,4 +1081,67 @@ int cdr_get_status(int status)
   if ( status == 1 )
     g_cdr_response_fifo[0] = 2;
   return value;
+}
+
+
+/*
+ * Byte reads of the CD-ROM register window (0x1F801800..0x1F801803).
+ * In the original these are small helpers at 0x42C630, 0x42C660, 0x42C6A0
+ * and 0x42C6C0 called from the hardware byte-read path.
+ */
+
+/** \brief Reads the index/status byte (0x1F801800): status bits, plus the
+ *  data-request bit (0x20) while a response is pending and not exhausted. */
+unsigned char cdr_read_index_status_byte()
+{
+  unsigned char value;
+
+  value = g_cdr_status_regs[65] | 8;
+  if ( g_cdr_irq_pending && g_cdr_response_index < g_cdr_response_size )
+    value |= 0x20;
+  else
+    value &= ~0x20;
+  return value;
+}
+
+/** \brief Reads the next response-FIFO byte (0x1F801801), advancing the
+ *  read index and clearing irq_pending when the FIFO is drained. */
+unsigned char cdr_read_response_byte()
+{
+  unsigned char index;
+  unsigned char size;
+  unsigned char value;
+
+  index = g_cdr_response_index;
+  size = g_cdr_response_size;
+  value = 0;
+  if ( index < size )
+  {
+    if ( g_cdr_irq_pending )
+    {
+      value = ((unsigned char *)g_cdr_response_fifo)[index];
+      index++;
+      g_cdr_response_index = index;
+      if ( index >= size )
+        g_cdr_irq_pending = 0;
+    }
+  }
+  return value;
+}
+
+/** \brief Reads the next data byte (0x1F801802) of the current sector and
+ *  advances g_cdr_data_bytes_transferred. */
+unsigned char cdr_read_data_byte()
+{
+  unsigned char value;
+
+  value = g_cdr_data_buffer[g_cdr_data_bytes_transferred];
+  ++g_cdr_data_bytes_transferred;
+  return value;
+}
+
+/** \brief Reads the current CD interrupt byte (0x1F801803). */
+unsigned char cdr_read_irq_byte()
+{
+  return g_cdr_status_regs[62];
 }
